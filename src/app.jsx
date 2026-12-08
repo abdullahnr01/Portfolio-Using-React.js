@@ -1,6 +1,4 @@
-import { useState } from "react";
-import "./app.css";
-import { LoadingScreen } from "./components/LoadingScreen";
+import { useEffect, useState } from "preact/hooks";
 import "./index.css";
 import { MobileMenu } from "./components/MobileMenu";
 import { Navbar } from "./components/Navbar";
@@ -10,26 +8,15 @@ import { Projects } from "./components/sections/Project";
 import { Contact } from "./components/sections/Contact";
 
 function App() {
-  const [isLoaded, setIsLoaded] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
-  return (
-    <>
-      {!isLoaded && <LoadingScreen oncomplete={() => setIsLoaded(true)} />}{" "}
-      <div
-        className={`min-h-screen transition-opacity duration-700 ${
-          isLoaded ? "opacity-100" : "opacity-0"
-        } bg-black text-gray-100 `}
-      >
-        <Navbar menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
-        <MobileMenu menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
-        <Home />
-        <About/>
-        <Projects/>
-        <Contact />
-      </div>
-    </>
-  );
+  useEffect(() => {
+    if (window.location.pathname === "/") {
+      window.history.replaceState({}, "", "/abdullah");
+    }
+  }, []);
+
+  return <><Navbar menuOpen={menuOpen} setMenuOpen={setMenuOpen} /><MobileMenu menuOpen={menuOpen} setMenuOpen={setMenuOpen} /><main><Home /><About /><Projects /><Contact /></main></>;
 }
 
 export default App;

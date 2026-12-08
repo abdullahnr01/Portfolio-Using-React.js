@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef } from "preact/hooks";
 
 export const RevealOnScroll = ({ children }) => {
   const ref = useRef(null);
@@ -14,7 +14,7 @@ export const RevealOnScroll = ({ children }) => {
     );
     if ((ref.current)) observer.observe(ref.current);
     return () => observer.disconnect();
-  });
+  }, []);
 
   return (
     <div ref={ref} className="reveal">

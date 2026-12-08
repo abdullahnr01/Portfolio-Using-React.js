@@ -1,54 +1,28 @@
 import { RevealOnScroll } from "../RevealOnScroll";
 
-export const Contact = () => {
-  return (
-    <section
-      id="contact"
-      className="min-h-screen flex items-center justify-center py-20"
-    >
+export const Contact = () => (
+  <section id="contact" className="contact-section">
+    <div className="contact-inner">
       <RevealOnScroll>
-        <div className="px-4 w-150">
-          <h2 className="text-3xl font-bold mb-8 bg-gradient-to-r from-blue-500 to-cyan-400 bg-clip-text text-transparent text-center">
-            Get in Touch
-          </h2>
-          <form className="space-y-6">
-            <div className="relative">
-              <input
-                type="text"
-                id="name"
-                name="name"
-                required
-                className="w-full bg-white/5 border border-white/10 rounded px-4 py-3 text-white transition focus:outline-none focus:border-blue-500 focus:bg-blue-500/5"
-             placeholder="Name..."
-             />
-            </div>
-
-               <div className="relative">
-              <input
-                type="email"
-                id="email"
-                name="eamil"
-                required
-                className="w-full bg-white/5 border border-white/10 rounded px-4 py-3 text-white transition focus:outline-none focus:border-blue-500 focus:bg-blue-500/5"
-             placeholder="example@gmail.com"
-             />
-            </div>
-
-               <div className="relative">
-              <textarea
-                id="message"
-                name="message"
-                required
-                rows={5}
-                className="w-full bg-white/5 border border-white/10 rounded px-4 py-3 text-white transition focus:outline-none focus:border-blue-500 focus:bg-blue-500/5"
-             placeholder="Your Message..."
-             />
-            </div>
-
-            <button type="submit" className="w-full bg-blue-500 text-white py-3 px-6 rounded font-medium transition relative overflow-hidden hover:-translate-y-0.5 hover:shadow-[0_0_15px_rgba(59,130,246,0.4)]">Send Message</button>
-          </form>
+        <div className="contact-layout">
+          <div className="contact-intro">
+            <p className="contact-kicker"><span /> LET’S CONNECT</p>
+            <h2>Have a good<br /><span>one in mind?</span></h2>
+            <p className="contact-copy">Have a project, collaboration, or idea? Tell me about it. I’d love to hear what you’re working on.</p>
+            <p className="contact-index">LAHORE, PAKISTAN <span>·</span> AVAILABLE WORLDWIDE</p>
+          </div>
+          <div className="contact-list" aria-label="Contact Abdullah">
+            <a className="contact-row" href="https://wa.me/923084741396" target="_blank" rel="noreferrer">
+              <span className="contact-row-number">01</span>
+              <span className="contact-row-content"><span>WHATSAPP</span><strong>+92 308 4741396</strong><small>Start a conversation</small></span>
+            </a>
+            <a className="contact-row" href="mailto:mabdullah78635202@gmail.com?subject=Let%27s%20work%20together">
+              <span className="contact-row-number">02</span>
+              <span className="contact-row-content"><span>EMAIL</span><strong>mabdullah78635202@gmail.com</strong><small>Send a project enquiry</small></span>
+            </a>
+          </div>
         </div>
       </RevealOnScroll>
-    </section>
-  );
-};
+    </div>
+  </section>
+);

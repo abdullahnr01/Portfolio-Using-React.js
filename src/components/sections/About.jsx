@@ -1,101 +1,27 @@
 import { RevealOnScroll } from "../RevealOnScroll";
 
+const groups = [
+  { title: "Frontend", skills: ["React", "Next.js", "JavaScript", "HTML & CSS", "Tailwind CSS", "Bootstrap"] },
+  { title: "Backend", skills: ["Node.js", "Express.js", "MongoDB", "SQL", "REST APIs", "Stripe"] },
+  { title: "AI & Data", skills: ["Generative AI", "RAG", "Agentic AI"] },
+];
 
-export const About = () => {
-  const frontendSkills = [
-    "React",
-    "Javascript",
-    "HTML",
-    "CSS",
-    "Bootstrap",
-    "TailwindCSS",
-  ];
-
-  const backendSkills = [
-    "Node.js",
-    "Express.js",
-    "Mongodb",
-    "SQL",
-    "Restful APIs",
-  ];
-
-  return (
-    <section
-      id="about"
-      className="min-h-screen flex items-center justify-center py-20"
-    >
-        <RevealOnScroll>
- <div className="mac-w-3xl mx-auto px-4">
-        <h2 className="text-3xl font-bold mb-8 bg-gradient-to-r from-blue-500 to-cyan-400 bg-clip-text text-transparent text-center">
-          About Me
-        </h2>
-
-        <div className="rounded-xl p-8 border-white/10 border hover:-translate-y-1 transition-all">
-          <p className="text-gray-300 mb-6">
-            Passionate developer with expertise in building scalable web
-            applications and creating innovative solutions
-          </p>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="rounded-xl p-6 hover:-translate-y-1 transition-all">
-              <h3 className="text-xl font-bold mb-4">Frontend</h3>
-              <div className="flex flex-wrap gap-2">
-                {frontendSkills.map((tech, key) => (
-                  <span
-                    key={key}
-                    className="bg-blue-500/10 text-blue-500 py-1 px-3 rounded-full text-sm hover:bg-blue-500/20 hover:shadow-[0_2px_8px_rgba(59,130,246,0.2)] tansition"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            <div className="rounded-xl p-6 hover:-translate-y-1 transition-all">
-              <h3 className="text-xl font-bold mb-4">Backend</h3>
-              <div className="flex flex-wrap gap-2">
-                {backendSkills.map((tech, key) => (
-                  <span
-                    key={key}
-                    className="bg-blue-500/10 text-blue-500 py-1 px-3 rounded-full text-sm hover:bg-blue-500/20 hover:shadow-[0_2px_8px_rgba(59,130,2246,0.2)] tansition"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
+export const About = () => (
+  <section id="about" className="section-wrap content-section about-section">
+    <RevealOnScroll>
+      <div className="about-topline"><p className="eyebrow">ABOUT ME</p></div>
+      <div className="about-layout">
+        <div className="about-profile">
+          <h2>Software Engineer<br /><span>by design.</span></h2>
+          <p className="about-lead">I build modern web applications with clean interfaces, reliable backend systems, and thoughtful user experiences.</p>
+          <p className="about-support">My focus spans full-stack development and emerging AI—turning complex ideas into practical, maintainable software.</p>
+          <div className="about-principles"><span>01 / FULL-STACK DEVELOPMENT</span><span>02 / AI-POWERED PRODUCTS</span></div>
         </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
-          <div className="p-6 rounded-xl border-whote/10 border hover:-translate-y-1 transition-all">
-            <h3 className="text-xl font-bold mb-4">Education</h3>
-            <ul className="list-disc list-inside text-gray-300 space-y-2">
-              <li>
-                <strong>BS(Hon) in Computer Science</strong> - NCBA University
-                (2022-2026)
-              </li>
-              <li>
-                Relevant Coursework: Web App Aplications , Networking , SQA...
-              </li>
-            </ul>
-          </div>
-
-          <div className="p-6 rounded-xl border-whote/10 border hover:-translate-y-1 transition-all">
-            <h3 className="text-xl font-bold mb-4">Work Experience</h3>
-            <div className="space-y-4 text-gray-300">
-              <div>
-                <h4 className="font-semibold">
-                  MERN Stack Developer at Bizmatic Technology (2024-Present)
-                </h4>
-                <p>Developed and maintained for Business Website</p>
-              </div>
-            </div>
-          </div>
+        <div className="skills-panel">
+          <div className="skills-panel-head"><p className="eyebrow">MY TOOLKIT</p><span>CORE SKILLS · 03 AREAS</span></div>
+          {groups.map((group, index) => <div className="skill-group" key={group.title}><h3><span>0{index + 1}</span>{group.title}</h3><div className="skill-list">{group.skills.map((skill, skillIndex) => <span className="skill-chip" style={{ "--chip-index": skillIndex }} key={skill}>{skill}</span>)}</div></div>)}
         </div>
       </div>
-        </RevealOnScroll>
-     
-    </section>
-  );
-};
+    </RevealOnScroll>
+  </section>
+);

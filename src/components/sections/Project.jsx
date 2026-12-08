@@ -1,136 +1,19 @@
 import { RevealOnScroll } from "../RevealOnScroll";
 
-export const Projects = () => {
-  return (
-    <section
-      id="projects"
-      className="min-h-screen flex items-center justify-center py-20"
-    >
-      <RevealOnScroll>
-        <div className="max-w-5xl mx-auto px-4">
-          <h2 className="text-3xl font-bold mb-8 bg-gradient-to-r from-blue-500 to-cyan-400 bg-clip-text text-transparent text-center">
-            Featured Projects
-          </h2>
+const projects = [
+  { number: "01", name: "Dentist UI Website", type: "FRONTEND UI DESIGN", description: "A modern dental clinic website interface designed to present services clearly and make the patient experience easy to navigate.", stack: ["React", "Tailwind CSS", "Bootstrap", "CSS Modules"], url: "https://github.com/abdullahnr01/Dentist-UI-Using-React.js", actions: true },
+  { number: "02", name: "Social Media Web-App", type: "MERN STACK PROJECT", description: "A MERN stack social media app with real-time features powered by Socket.IO and a responsive Tailwind CSS interface.", stack: ["React", "Node.js", "Express", "MongoDB", "Tailwind CSS", "Socket.IO"], url: "https://github.com/abdullahnr01/Social_Media_Project_MERN_Stack", actions: true },
+  { number: "03", name: "Teacher Student Portal", type: "MERN STACK PROJECT", description: "A full-stack portal that brings teacher and student tools together in one streamlined learning platform.", stack: ["React", "Node.js", "Express", "MongoDB", "Tailwind CSS", "Bootstrap"], url: "https://github.com/abdullahnr01/Student_Portal_MERN_Stack_Project", actions: true },
+  { number: "04", name: "E-commerce Web App", type: "ONLINE STORE", description: "A storefront concept with product discovery and a streamlined shopping experience across screen sizes.", stack: ["HTML", "CSS", "JavaScript"], actions: true },
+  { number: "05", name: "AI RAG Assistant", type: "AI / RAG PROJECT", description: "An AI assistant concept that retrieves relevant context from a knowledge base to support more grounded responses.", stack: ["RAG", "Generative AI", "Knowledge Retrieval"], actions: true },
+  { number: "06", name: "Team Dashboard", type: "NEXT.JS PROJECT", description: "A Next.js team dashboard for organizing tasks, tracking project progress, and keeping team updates in one place.", stack: ["Next.js", "React", "Express", "MongoDB", "Tailwind CSS"], actions: true },
+];
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="p-6 rounded-xl border border-white/10 hover:-translate-y-1 hover:border-blue-500/30 hover:shadow-[0_2px_8px_rgba(59,130,246,0.1)] tansition-all">
-              <h3 className="text-xl font-bold mb-2">Uber Clone</h3>
-              <p className="text-gray-400 mb-4">
-                Scalable Uber project management with real-time monitoring and
-                automated scaling
-              </p>
-
-              <div>
-                {["React", "Node.js", "Express.js", "MongoDB"].map(
-                  (tech, key) => (
-                    <span
-                      key={key}
-                      className="bg-blue-500/10 text-blue-500 py-1 px-3 rounded-full text-sm hover:bg-blue-500/20 hover:shadow-[0_2px_8px_rgba(59,130,2246,0.2)] tansition"
-                    >
-                      {tech}
-                    </span>
-                  )
-                )}
-              </div>
-
-              <div className="flex justify-between items-center">
-                <a
-                  href="#"
-                  className="text-blue-400 hover:text-blue-300 transition-colors my-4"
-                >
-                  View Project --
-                </a>
-              </div>
-            </div>
-
-            <div className="p-6 rounded-xl border border-white/10 hover:-translate-y-1 hover:border-blue-500/30 hover:shadow-[0_2px_8px_rgba(59,130,246,0.1)] tansition-all">
-              <h3 className="text-xl font-bold mb-2">Social Media Web App</h3>
-              <p className="text-gray-400 mb-4">
-                Scalable Uber project management with real-time monitoring and
-                automated scaling
-              </p>
-
-              <div>
-                {["Bootstrap", "React", "Node.js", "Express.js"].map(
-                  (tech, key) => (
-                    <span
-                      key={key}
-                      className="bg-blue-500/10 text-blue-500 py-1 px-3 rounded-full text-sm hover:bg-blue-500/20 hover:shadow-[0_2px_8px_rgba(59,130,2246,0.2)] tansition"
-                    >
-                      {tech}
-                    </span>
-                  )
-                )}
-              </div>
-
-              <div className="flex justify-between items-center">
-                <a
-                  href="#"
-                  className="text-blue-400 hover:text-blue-300 transition-colors my-4"
-                >
-                  View Project --
-                </a>
-              </div>
-            </div>
-
-            <div className="p-6 rounded-xl border border-white/10 hover:-translate-y-1 hover:border-blue-500/30 hover:shadow-[0_2px_8px_rgba(59,130,246,0.1)] tansition-all">
-              <h3 className="text-xl font-bold mb-2">Spotify Clone</h3>
-              <p className="text-gray-400 mb-4">
-                Scalable Uber project management with real-time monitoring and
-                automated scaling
-              </p>
-
-              <div>
-                {["HTML", "CSS", "JavaScript"].map((tech, key) => (
-                  <span
-                    key={key}
-                    className="bg-blue-500/10 text-blue-500 py-1 px-3 rounded-full text-sm hover:bg-blue-500/20 hover:shadow-[0_2px_8px_rgba(59,130,2246,0.2)] tansition"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-
-              <div className="flex justify-between items-center">
-                <a
-                  href="#"
-                  className="text-blue-400 hover:text-blue-300 transition-colors my-4"
-                >
-                  View Project --
-                </a>
-              </div>
-            </div>
-
-            <div className="p-6 rounded-xl border border-white/10 hover:-translate-y-1 hover:border-blue-500/30 hover:shadow-[0_2px_8px_rgba(59,130,246,0.1)] tansition-all">
-              <h3 className="text-xl font-bold mb-2">E-commerce Web App</h3>
-              <p className="text-gray-400 mb-4">
-                Scalable Uber project management with real-time monitoring and
-                automated scaling
-              </p>
-
-              <div>
-                {["HTML", "CSS", "Javascript"].map((tech, key) => (
-                  <span
-                    key={key}
-                    className="bg-blue-500/10 text-blue-500 py-1 px-3 rounded-full text-sm hover:bg-blue-500/20 hover:shadow-[0_2px_8px_rgba(59,130,2246,0.2)] tansition"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-
-              <div className="flex justify-between items-center">
-                <a
-                  href="#"
-                  className="text-blue-400 hover:text-blue-300 transition-colors my-4"
-                >
-                  View Project --
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </RevealOnScroll>
-    </section>
-  );
-};
+export const Projects = () => (
+  <section id="projects" className="section-wrap content-section projects-section">
+    <RevealOnScroll>
+      <div className="section-heading projects-heading"><div><p className="eyebrow">PROJECTS</p><h2>Web experiences,<br /><span>built with purpose.</span></h2></div><p>From responsive interfaces to full-stack portals and AI concepts, each project explores a practical way to make digital experiences better.</p></div>
+      <div className="project-grid">{projects.map(project => <article className="project-card" key={project.number}><div className="project-topline"><span>{project.number} / 06</span></div><p className="eyebrow">{project.type}</p><h3>{project.name}</h3><p className="project-description">{project.description}</p><div className="project-tags">{project.stack.map(item => <span key={item}>{item}</span>)}</div>{project.actions && <div className="project-actions">{project.liveUrl ? <a className="project-button project-button-live" href={project.liveUrl} target="_blank" rel="noreferrer">Open Live</a> : <button className="project-button project-button-live" type="button" disabled title="Live demo link has not been added yet">Open Live</button>}{project.url ? <a className="project-button project-button-primary" href={project.url} target="_blank" rel="noreferrer">GitHub Link</a> : <button className="project-button project-button-primary project-button-unavailable" type="button" disabled title="GitHub link has not been added yet">GitHub Link</button>}</div>}</article>)}</div>
+    </RevealOnScroll>
+  </section>
+);

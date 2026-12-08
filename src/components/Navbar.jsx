@@ -1,58 +1,26 @@
-import { useEffect } from "react";
+import { useEffect } from "preact/hooks";
+import { scrollToSection } from "../utils/navigation";
 
 export const Navbar = ({ menuOpen, setMenuOpen }) => {
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
+    return () => { document.body.style.overflow = ""; };
   }, [menuOpen]);
 
   return (
-    <nav className="fixed top-0 w-full z-40 bg-[rgba(10,10,10,0.8)] backdrop-blur-lg border-b border-white/10 shadow-lg">
-      <div className="max-w-5xl mx-auto px-4">
-        <div className="flex justify-between items-center h-16">
-          <a href="#home" className="font-mono text-xl font-bold text-white">
-            One<span className="text-blue-500">First</span>
-          </a>
-
-          <div
-            className="w-7 h-7 flex items-center justify-center text-white text-2xl rounded-md cursor-pointer z-[40] md:hidden"
-            onClick={() => setMenuOpen((prev) => !prev)}
-          >
-            ☰
-          </div>
-
-          <div className="hidden md:flex items-center space-x-8">
-            <a
-              href="#home"
-              className="text-gray-300 hover:text-white transition-colors"
-            >
-              {" "}
-              Home
-            </a>
-
-            <a
-              href="#about"
-              className="text-gray-300 hover:text-white transition-colors"
-            >
-              {" "}
-              About
-            </a>
-
-            <a
-              href="#projects"
-              className="text-gray-300 hover:text-white transition-colors"
-            >
-              {" "}
-              Projects
-            </a>
-
-            <a
-              href="#contact"
-              className="text-gray-300 hover:text-white transition-colors"
-            >
-              {" "}
-              Contact
-            </a>
-          </div>
+    <nav className="site-nav" aria-label="Main navigation">
+      <div className="nav-inner">
+        <a href="/" onClick={event => scrollToSection(event, "home")} className="brand">
+          <span className="brand-initials">AN</span>
+          <span className="brand-name"><strong>Abdullah Nadeem</strong><small>SOFTWARE ENGINEER</small></span>
+        </a>
+        <button className="menu-toggle" onClick={() => setMenuOpen(v => !v)} aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen}>
+          <span>{menuOpen ? "CLOSE" : "MENU"}</span><b aria-hidden="true">{menuOpen ? "×" : "☰"}</b>
+        </button>
+        <div className="nav-links">
+          <a href="/" onClick={event => scrollToSection(event, "about")}>About</a>
+          <a href="/" onClick={event => scrollToSection(event, "projects")}>Projects</a>
+          <a href="/" onClick={event => scrollToSection(event, "contact")} className="nav-contact">Contact</a>
         </div>
       </div>
     </nav>
